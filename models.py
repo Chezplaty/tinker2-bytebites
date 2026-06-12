@@ -40,19 +40,22 @@ class Transaction:
 
 class FoodMenu:
     def __init__(self):
-        self._items = []
+        self._items = {}  # {category: [FoodItem, ...]}
 
     def add_item(self, item):
-        self._items.append(item)
+        category = item.get_category()
+        if category not in self._items:
+            self._items[category] = []
+        self._items[category].append(item)
 
-    def get_item_by_id(self, food_id):
-        for item in self._items:
+    def get_item_by_id(self, food_id, category):
+        for item in self._items.get(category, []):
             if item.get_food_id() == food_id:
                 return item
         return None
 
     def filter_by_category(self, category):
-        return [item for item in self._items if item.get_category() == category]
+        return self._items.get(category, [])
 
 
 class Customer:
