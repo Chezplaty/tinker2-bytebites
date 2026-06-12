@@ -9,7 +9,18 @@ Finally, when a user picks items, we need to group them into a single transactio
 
 # Candidate Classes
 - Customers
-- Purchases/History
+    - customer_id
+    - first_name
+    - last_name
+    - list of transactions
 - Food Items
+    - food_id
+    - name
+    - price
+    - rating
+    - category
 - Food Catalog/Menu
+    - list of food items separated by category
 - Transaction/Purchase
+    - list of food_ids
+    
