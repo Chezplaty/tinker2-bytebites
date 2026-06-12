@@ -23,6 +23,18 @@ class FoodItem:
     def get_popularity_rating(self):
         return self._popularity_rating
 
+    def set_name(self, name):
+        self._name = name
+
+    def set_price(self, price):
+        self._price = price
+
+    def set_category(self, category):
+        self._category = category
+
+    def set_popularity_rating(self, popularity_rating):
+        self._popularity_rating = popularity_rating
+
 
 class Transaction:
     def __init__(self):
@@ -82,6 +94,12 @@ class Customer:
 
     def get_last_name(self):
         return self._last_name
+
+    def set_first_name(self, first_name):
+        self._first_name = first_name
+
+    def set_last_name(self, last_name):
+        self._last_name = last_name
 
     def get_purchase_history(self):
         return self._purchase_history
