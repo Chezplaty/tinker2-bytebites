@@ -52,6 +52,11 @@ class FoodMenu:
     def add_item(self, item):
         self._items.setdefault(item.get_category(), []).append(item)
 
+    def remove_item(self, item):
+        category = item.get_category()
+        if category in self._items and item in self._items[category]:
+            self._items[category].remove(item)
+
     def get_item_by_id(self, food_id, category):
         for item in self._items.get(category, []):
             if item.get_food_id() == food_id:
