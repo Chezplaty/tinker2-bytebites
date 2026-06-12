@@ -27,12 +27,19 @@ class FoodItem:
 class Transaction:
     def __init__(self):
         self._selected_items = []
+        self._total = 0
 
     def add_item(self, item):
         self._selected_items.append(item)
+        self._total += item.get_price()
+
+    def remove_item(self, item):
+        if item in self._selected_items:
+            self._selected_items.remove(item)
+            self._total -= item.get_price()
 
     def compute_total(self):
-        return sum(item.get_price() for item in self._selected_items)
+        return self._total
 
     def get_selected_items(self):
         return self._selected_items
@@ -43,10 +50,7 @@ class FoodMenu:
         self._items = {}  # {category: [FoodItem, ...]}
 
     def add_item(self, item):
-        category = item.get_category()
-        if category not in self._items:
-            self._items[category] = []
-        self._items[category].append(item)
+        self._items.setdefault(item.get_category(), []).append(item)
 
     def get_item_by_id(self, food_id, category):
         for item in self._items.get(category, []):
