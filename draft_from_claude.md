@@ -5,6 +5,7 @@ This is a refined draft based on [bytebites_spec.md](bytebites_spec.md) and the 
 # Candidate Classes
 
 ## Customer
+- `customerId` — unique identifier (used to verify a real user)
 - `firstName`
 - `lastName`
 - `purchaseHistory` — a list of `Transaction` objects (past purchases used to verify a real user)
@@ -35,9 +36,11 @@ This is a refined draft based on [bytebites_spec.md](bytebites_spec.md) and the 
 ```mermaid
 classDiagram
     class Customer {
+        -String customerId
         -String firstName
         -String lastName
         -List~Transaction~ purchaseHistory
+        +getCustomerId() String
         +getFirstName() String
         +getLastName() String
         +getPurchaseHistory() List~Transaction~
@@ -76,5 +79,8 @@ classDiagram
     Transaction "*" --> "*" FoodItem : selectedItems
 ```
 
-# UML Diagram
-![alt text](image.png)
+# Original UML Diagram
+![alt text](assets/image.pngimage.png)
+
+# Revised UML Diagram
+![alt text](assets/image-1.pngimage-1.png)
